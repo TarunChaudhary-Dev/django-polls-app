@@ -2,7 +2,7 @@ from django.db import models
 from django.utils import timezone
 import datetime
 
-class Question(models.Model):
+class Question(models.Model):  
     Question_text = models.CharField(max_length=200)
     pub_date = models.DateTimeField("date published")
 

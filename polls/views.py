@@ -1,6 +1,20 @@
-from django.shortcuts import render
+from django.shortcuts import render , get_object_or_404
 from django.http import HttpResponse
+from .models import Question
 
 def index(request):
-    return HttpResponse("hello, Welcome to my first poll app")
+    question_list = Question.objects.order_by("-pub_date")[:6]
+    context = {"Latest_questions_list" : question_list}
+    return render(request , "polls/index.html" , context)
+
+def details(request , question_id):
+    question = get_object_or_404(Question , pk= question_id)
+    return render(request , "polls/details.html" , {"question" : question})
+
+
+def result(request , question_id):
+    return HttpResponse(f"You're looking at the results of question {question_id}")
+
+def vote(request , question_id):
+    return HttpResponse(f"You're voting on question {question_id}.")
 
